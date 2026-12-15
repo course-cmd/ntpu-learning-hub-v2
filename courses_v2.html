@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探索特色課程｜六大特色課程類別・北大學習探索平台</title>
+<meta name="description" content="國立臺北大學教務處「探索特色課程」：依科技賦能、跨域創新、永續職能、實作體驗、社會共好、自主探索六大主軸，篩選並查看特色課程的課程內容、授課教師、學分數與課程情境圖。">
+<meta property="og:title" content="探索特色課程｜北大學習探索平台">
+<meta property="og:description" content="一門課，一段旅程。依主軸與開課單位，找到下一門讓你出發的課。">
+<meta property="og:image" content="images/og_courses.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f3a68'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='serif'%3E北%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f0; --paper:#ffffff; --ink:#24304a; --ink-soft:#5b6478; --line:#e8e1d4; --wash:#f4eee3;
+  --navy:#1f3a68; --red:#c8504a; --gold:#d99a2b;
+  --c-tech:#3b6fb6; --c-cross:#d0679a; --c-sustain:#4b9a6a;
+  --c-practice:#e0853a; --c-social:#d4574f; --c-explore:#7a62b8;
+  --radius:22px; --shadow:0 10px 30px rgba(36,48,74,.08);
+  --serif:"Noto Serif TC","Noto Serif CJK TC",serif;
+  --sans:"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- 頁首（與主網頁一致） ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(251,247,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-family:var(--serif);font-size:19px;letter-spacing:.08em}
+.brand small{font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft)}
+.nav{display:flex;gap:6px}
+.nav a{font-size:14.5px;padding:8px 16px;border-radius:999px;transition:.2s}
+.nav a:hover{background:#efe8dc}
+.nav a.on{background:var(--navy);color:#fff}
+.menu-btn{display:none;border:0;background:none;font-size:26px;cursor:pointer}
+
+/* ---------- 主視覺 ---------- */
+.hero{padding:30px 0 10px}
+.crumb{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+.crumb a{border-bottom:1px solid transparent}.crumb a:hover{border-color:currentColor}
+.hero-card{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px;background:var(--paper);border-radius:32px;box-shadow:0 20px 50px rgba(36,48,74,.08);overflow:hidden;padding:44px 0 44px 52px}
+.hero-card::before{content:"";position:absolute;left:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#fde3d6 0%,transparent 70%);opacity:.8}
+.hero-txt{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--ink-soft);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,4.4vw,52px);line-height:1.2;margin:10px 0 14px;letter-spacing:.03em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#c8504a,#8a5bb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .slogan{font-family:var(--serif);font-size:clamp(18px,2vw,22px);font-weight:700;margin-bottom:6px}
+.hero .lead{color:var(--ink-soft);font-size:15.5px;max-width:30em}
+.stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--ink-soft)}
+.stats b{display:block;font-family:var(--serif);font-size:30px;color:var(--ink);line-height:1.1}
+.hero-art{position:relative;align-self:stretch;min-height:300px}
+a.hero-art{display:block;cursor:pointer}
+a.hero-art img{transition:transform .6s ease}
+a.hero-art:hover img{transform:scale(1.03)}
+.back-hint{position:absolute;right:20px;bottom:18px;z-index:2;background:rgba(255,255,255,.92);color:var(--navy);font-size:13.5px;font-weight:700;padding:7px 16px;border-radius:999px;box-shadow:var(--shadow);opacity:.85;transition:.25s}
+a.hero-art:hover .back-hint,a.hero-art:focus-visible .back-hint{opacity:1;transform:translateX(-4px)}
+a.hero-art:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.hero-art img{position:absolute;inset:-44px 0 -44px 0;width:100%;height:calc(100% + 88px);object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+
+/* ---------- 六大主軸選擇 ---------- */
+.axes{padding:34px 0 8px;scroll-margin-top:60px}
+.axis.flash{animation:flash 1.4s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 25%,transparent)}}
+.axes-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.axis{--c:var(--navy);position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;transition:.25s;text-align:center}
+.axis:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.axis .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 8%,#fff);transition:.3s}
+.axis .ic img{width:82%;height:82%;object-fit:contain}
+.axis .all-ic{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--navy)}
+.axis b{font-family:var(--serif);font-size:16px;letter-spacing:.05em}
+.axis small{font-size:12px;color:var(--ink-soft)}
+.axis[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 6%,#fff);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 14%,transparent)}
+.axis[aria-pressed="true"] b{color:var(--c)}
+.axis[aria-pressed="true"] .ic{transform:scale(1.08);background:#fff}
+.axis:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* ---------- 篩選列 ---------- */
+.filters{position:sticky;top:68px;z-index:40;padding:12px 0;background:linear-gradient(var(--bg) 78%,transparent)}
+.fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
+.fsearch{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--wash);border-radius:14px;padding:0 14px;min-width:0}
+.fsearch svg{flex:none;color:var(--ink-soft)}
+.fsearch input{border:0;outline:0;background:transparent;padding:10px 0;width:100%;font-size:15px}
+.fsel{position:relative;flex:0 1 auto}
+.fsel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 34px 9px 14px;font-size:14px;cursor:pointer;max-width:220px;text-overflow:ellipsis}
+.fsel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.fsel select:focus-visible,.fsearch:focus-within{outline:2px solid var(--navy);outline-offset:1px}
+.fsel select.set{border-color:var(--navy);background:#eef2f9;color:var(--navy);font-weight:700}
+.fmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px 0;font-size:13.5px;color:var(--ink-soft);flex-wrap:wrap}
+.fmeta b{color:var(--ink);font-size:15px}
+.active-tags{display:flex;gap:6px;flex-wrap:wrap}
+.active-tags button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px 2px 12px;font-size:12.5px;cursor:pointer}
+.active-tags button::after{content:" ×";color:var(--ink-soft)}
+.reset{border:0;background:none;color:var(--red);font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 6px}
+
+/* ---------- 課程群組與卡片 ---------- */
+.results{padding:10px 0 40px;min-height:40vh}
+.group{--c:var(--navy);margin-top:34px}
+.ghead{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:1.5px dashed color-mix(in srgb,var(--c) 30%,var(--line))}
+.ghead img{width:62px;height:62px;object-fit:contain;flex:none}
+.ghead .t{flex:1;min-width:0}
+.ghead .en{font-size:11.5px;letter-spacing:.22em;font-weight:700;color:var(--c)}
+.ghead h2{font-family:var(--serif);font-size:26px;line-height:1.3}
+.ghead p{font-size:14px;color:var(--ink-soft)}
+.ghead .cnt{flex:none;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:999px;padding:4px 14px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{--c:var(--navy);display:flex;flex-direction:column;background:var(--paper);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;padding:0;width:100%}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(36,48,74,.12)}
+.card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.card .pic{position:relative;aspect-ratio:16/10;background:color-mix(in srgb,var(--c) 7%,#fff);overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s}
+.card .pic img.illus{object-fit:contain;padding:6px}
+.card:hover .pic img{transform:scale(1.04)}
+.card .badge{position:absolute;left:12px;top:12px;background:var(--c);color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;letter-spacing:.05em}
+.card .ph{position:absolute;right:12px;bottom:12px;background:rgba(36,48,74,.72);color:#fff;font-size:11.5px;padding:2px 9px;border-radius:999px}
+.card .ph.illus{background:rgba(255,255,255,.88);color:var(--ink-soft)}
+.card .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .no{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+.card h3{font-family:var(--serif);font-size:20px;line-height:1.4}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.card .meta span{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--wash);color:var(--ink-soft);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .meta span.k{background:color-mix(in srgb,var(--c) 10%,#fff);color:color-mix(in srgb,var(--c) 78%,#000)}
+.card .desc{font-size:14px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .ft{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line)}
+.card .ft .tch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px;padding-top:8px}
+.card .ft .go{flex:none;color:var(--c);font-weight:700;padding-top:8px}
+mark{background:#fde9a8;color:inherit;border-radius:3px;padding:0 1px}
+
+.empty{text-align:center;padding:50px 20px;color:var(--ink-soft)}
+.empty img{width:180px;margin:0 auto 10px;opacity:.95}
+.empty h3{font-family:var(--serif);color:var(--ink);font-size:21px}
+.empty button{margin-top:14px;border:0;background:var(--navy);color:#fff;border-radius:999px;padding:9px 22px;font-weight:700;cursor:pointer}
+.loading{text-align:center;padding:60px;color:var(--ink-soft)}
+
+/* ---------- 課程詳細（對話框） ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:min(980px,100% - 24px);width:100%;max-height:calc(100% - 32px);margin:auto}
+dialog::backdrop{background:rgba(26,32,48,.55);backdrop-filter:blur(3px)}
+.dlg{--c:var(--navy);background:var(--paper);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;border-top:6px solid var(--c);max-height:calc(100vh - 32px)}
+.gal{background:#1f2433;display:flex;flex-direction:column;min-width:0}
+.gal.illus{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.gal .main{position:relative;flex:1;min-height:300px;display:grid;place-items:center}
+.gal .main img{width:100%;height:100%;max-height:520px;object-fit:contain;position:absolute;inset:0}
+.gal .nav-b{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.gal .prev{left:12px}.gal .next{right:12px}
+.gal .count{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;z-index:2}
+.gal .note{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);color:var(--ink-soft);font-size:12px;padding:2px 10px;border-radius:999px;z-index:2}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;background:rgba(0,0,0,.25)}
+.thumbs button{flex:none;width:72px;height:52px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.6;background:#000}
+.thumbs button.on{border-color:#fff;opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:26px 28px 24px;overflow-y:auto;position:relative}
+.close{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;line-height:1}
+.close:hover{border-color:var(--ink)}
+.info .en{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--c);padding-right:44px}
+.info h2{font-family:var(--serif);font-size:26px;line-height:1.35;margin:4px 0 12px;padding-right:30px}
+.info .feat{font-size:15px;line-height:1.85;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 6%,#fff);border-left:4px solid var(--c);margin-bottom:16px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:14px}
+.info dt{color:var(--ink-soft);white-space:nowrap}
+.info dd{font-weight:500;word-break:break-word}
+.terms{display:flex;flex-wrap:wrap;gap:5px}
+.terms span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:0 7px;background:#fff}
+.terms span.now{border-color:var(--c);color:var(--c);font-weight:700}
+.info .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-c{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer}
+.btn-o{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);cursor:pointer}
+.btn-c:hover,.btn-o:hover{filter:brightness(1.05);transform:translateY(-1px)}
+
+/* ---------- 結尾 ---------- */
+.closing{padding:10px 0 70px}
+.closing .box{border-radius:var(--radius);background:var(--navy);color:#fff;padding:36px 44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+.closing .box::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);right:-60px;top:-120px}
+.closing h2{font-family:var(--serif);font-size:24px}
+.closing p{opacity:.8;font-size:14.5px}
+.closing .links{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.closing .links a{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 18px;font-size:14px;transition:.2s}
+.closing .links a:hover{background:#fff;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-btn{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.top-btn.show{opacity:1;pointer-events:auto}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- 響應式 ---------- */
+@media (max-width:1020px){
+  .axes-grid{grid-template-columns:repeat(4,1fr)}
+  .dlg{grid-template-columns:1fr;overflow-y:auto}
+  .gal .main{min-height:260px;aspect-ratio:4/3}
+  .info{overflow:visible}
+}
+@media (max-width:860px){
+  .hero-card{grid-template-columns:1fr;padding:30px 24px 0}
+  .hero-art{min-height:220px;margin:0 -24px}
+  .hero-art img{inset:0;height:100%;-webkit-mask-image:linear-gradient(transparent 0,#000 30%);mask-image:linear-gradient(transparent 0,#000 30%)}
+}
+@media (max-width:720px){
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 20px 18px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .menu-btn{display:block}
+  .axes-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin:0 -16px;padding-inline:16px}
+  .axis{flex:none;width:104px;scroll-snap-align:start}
+  .axis .ic{width:52px;height:52px}
+  .filters{position:static}
+  .fsel{flex:1 1 calc(50% - 5px)}
+  .fsel select{width:100%;max-width:none}
+  .ghead img{width:48px;height:48px}
+  .ghead h2{font-size:22px}
+  .ghead p{display:none}
+  .cards{grid-template-columns:1fr}
+  .info{padding:22px 20px}
+  .closing .box{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index_v2.html" aria-label="回到國立臺北大學教務處 北大學習探索平台首頁">
+      <b>國立臺北大學</b>
+      <small>NATIONAL TAIPEI UNIVERSITY ・ 教務處</small>
+    </a>
+    <button class="menu-btn" aria-label="開啟選單" aria-expanded="false" id="menuBtn">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index_v2.html">首頁</a>
+      <a href="#" data-link="qa">學習制度與教務 QA</a>
+      <a href="courses_v2.html" class="on" aria-current="page">探索特色課程</a>
+      <a href="#" data-link="proposal">自主學習提案</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 主視覺與宣傳文案 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index_v2.html">北大學習探索平台</a> ／ 探索特色課程</div>
+      <div class="hero-card">
+        <div class="hero-txt">
+          <div class="kicker">NTPU COURSE EXPLORER</div>
+          <h1>探索<em>特色課程</em><br>六大特色課程類別</h1>
+          <div class="slogan">一門課，就是一段旅程。</div>
+          <p class="lead">從 AI 與古典音樂、海山老街的田野，到木作工坊與日韓學術交流——依主軸或開課單位篩選，找到下一門讓你出發的課。</p>
+          <div class="stats" id="stats" aria-live="polite"></div>
+        </div>
+        <a class="hero-art" href="index_v2.html" aria-label="回到北大學習探索平台首頁" title="回到北大學習探索平台首頁">
+          <!-- courses_hero.png 尚未生成時，自動改用主網頁的 hero_main.png -->
+          <img src="images/courses_hero.png" onerror="this.onerror=null;this.src='images/hero_main.png'" alt="">
+          <span class="back-hint">← 回到北大學習探索平台</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六大主軸 -->
+  <section class="axes" id="axesSec" aria-label="依六大主軸篩選">
+    <div class="wrap">
+      <div class="axes-grid" id="axes"></div>
+    </div>
+  </section>
+
+  <!-- 篩選列 -->
+  <section class="filters" aria-label="進階篩選">
+    <div class="wrap">
+      <div class="fbar">
+        <label class="fsearch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr">關鍵字搜尋</span>
+          <input id="q" type="search" placeholder="搜尋課名、教師、關鍵字……" autocomplete="off">
+        </label>
+        <div class="fsel"><label class="sr" for="fUnit">開課單位</label><select id="fUnit"></select></div>
+      </div>
+      <div class="fmeta">
+        <span id="count" aria-live="polite"></span>
+        <div class="active-tags" id="activeTags"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 課程列表 -->
+  <section class="results">
+    <div class="wrap" id="results"><div class="loading">課程資料載入中……</div></div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="box reveal">
+        <div>
+          <h2>還想找更多學習可能？</h2>
+          <p>對選課、學分有疑問，先看學習制度與教務 QA；有自己的學習想法，就到自主學習提案提出來。</p>
+        </div>
+        <div class="links">
+          <a href="index_v2.html">回到北大學習探索平台</a>
+          <a href="#" data-link="qa">學習制度與教務 QA</a>
+          <a href="#" data-link="proposal">自主學習提案</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>國立臺北大學 教務處 課務組</span>
+    <span>© <span id="yr"></span> National Taipei University. All rights reserved.</span>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到頁首">↑</button>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dlg" id="dlgBox"></div>
+</dialog>
+
+<script>
+/* ======================================================================
+   ★ 日常維護只需要看這一區 ★
+
+   1. SHEET_CSV_URL：Google 試算表「發布到網路」後取得的 CSV 網址。
+      - 留空 ""  → 使用本檔案下方內建的課程資料（FALLBACK_COURSES）。
+      - 填入網址 → 網頁每次開啟都會讀取試算表最新內容；讀取失敗時自動改用內建資料。
+      取得方式：試算表 →「檔案」→「共用」→「發布到網路」→ 選工作表 → 格式選
+      「逗號分隔值 (.csv)」→ 發布 → 複製網址貼到下方引號內。
+
+   2. PHOTO_DIR：課程情境圖的資料夾（與本檔同層的 photos/）。
+      ※ 2026-12 起改用「特色課程替代照片」：每門課一張插畫，依「序號」自動對應
+        （序號 002 → photos/C002.jpg），不再讀取試算表「成果照片」欄。
+        要換某門課的圖，只要用同樣檔名覆蓋 photos/ 裡的檔案即可。
+        找不到對應檔案時，自動顯示該主軸的示意插畫。
+
+   3. CURRENT_TERM：目前學期，詳細頁會特別標示這個學期。
+
+   4. LINKS：教務 QA、自主提案所的正式網址。
+   ====================================================================== */
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTH5HRVNnDuFHwD3MhXKxQnkLJEYXwnVKfhPQ7INeLKxJmRFThwG-MIoDUReaf1t9pAtzI3VOm9IqVf/pub?gid=143448109&single=true&output=csv";
+const PHOTO_DIR     = "photos/";
+const CURRENT_TERM  = "115-1";
+const LINKS = {
+  qa: "https://sites.google.com/gm.ntpu.edu.tw/ntpu-stqa/%E9%A6%96%E9%A0%81",   // 教務 QA（已有網頁）
+  proposal: "self-learning_v2.html"   // 自主學習提案
+};
+
+/* 六大主軸設定（與主網頁 index.html 一致；文案沿用主網頁） */
+const AXES = [
+  { key:"tech",     name:"科技賦能", en:"TECH EMPOWERMENT",              color:"var(--c-tech)",
+    desc:"結合 AI、資料科學與數位工具，讓各領域的學生都能運用科技解決問題。",
+    icon:"images/icon_01_tech.png",     scene:"images/scene_01_tech.png" },
+  { key:"cross",    name:"跨域創新", en:"CROSS-DISCIPLINARY INNOVATION", color:"var(--c-cross)",
+    desc:"打破學院界線，整合多元觀點，培養解決複雜問題的創新思維。",
+    icon:"images/icon_02_cross.png",    scene:"images/scene_02_cross.png" },
+  { key:"sustain",  name:"永續職能", en:"SUSTAINABILITY & CAREER",       color:"var(--c-sustain)",
+    desc:"結合產業實務與職涯培力，養成面向未來的職能與就業力。",
+    icon:"images/icon_06_sustain.png",  scene:"images/scene_06_sustain.png" },
+  { key:"practice", name:"實作體驗", en:"HANDS-ON LEARNING",             color:"var(--c-practice)",
+    desc:"走出教室動手做，把知識轉化為真正帶得走的能力。",
+    icon:"images/icon_04_practice.png", scene:"images/scene_04_practice.png" },
+  { key:"social",   name:"社會共好", en:"SOCIAL IMPACT",                 color:"var(--c-social)",
+    desc:"連結三峽及周邊社區，在參與中實踐公民責任。",
+    icon:"images/icon_05_social.png",   scene:"images/scene_05_social.png" },
+  { key:"explore",  name:"自主探索", en:"SELF-DIRECTED EXPLORATION",     color:"var(--c-explore)",
+    desc:"依照興趣規劃自己的學習地圖，找到屬於自己的學習節奏。",
+    icon:"images/icon_03_explore.png",  scene:"images/scene_03_explore.png" }
+];
+
+/* 內建課程資料：完全取自「特色課程網站資料表_初版.xlsx」（原始資料工作表）。
+   欄位名稱與 Google 試算表的標題列相同。 */
+const FALLBACK_COURSES = [
+  {"序號":"001","六大主軸":"科技賦能","課程名稱":"AI與法律","課綱連結":"","開課單位":"法律學系","開課學期":"115-1","必選修別":"選","授課教師":"戴志華\n李榮耕","全/半學年":"半","學分數":"3","授課語別":"中文","課程特色":"法律與資工跨域合作，將AI與NLP導入法律專業應用。","成果照片":""},
+  {"序號":"002","六大主軸":"科技賦能","課程名稱":"西方古典音樂賞析與AI實作","課綱連結":"","開課單位":"通識中心","開課學期":"114-1\n115-1","必選修別":"通","授課教師":"楊喨智\n林子晴","全/半學年":"半","學分數":"3","授課語別":"中文","課程特色":"運用Python進行音樂生成、分析與創作，結合藝術與科技。","成果照片":"C002-3,C002-4"},
+  {"序號":"005","六大主軸":"科技賦能","課程名稱":"海山地區社區GIS的原理與應用","課綱連結":"","開課單位":"歷史系\n歷史碩","開課學期":"114-1\n115-1","必選修別":"選","授課教師":"洪健榮","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"本課程以海山地區為實作場域，結合 GIS 業師指導與工作坊，培養學生地方文史調查及導覽解說能力，並建構文化與產業故事地圖，促進地方知識傳承及學校與社區的互動。","成果照片":"C005"},
+  {"序號":"006","六大主軸":"社會共好","課程名稱":"海山地區的歷史與文化資產","課綱連結":"","開課單位":"人文學院","開課學期":"112-1\n113-1\n114-1\n115-1","必選修別":"選","授課教師":"林曜同\n洪健榮","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"透過實地采風與文化場域體驗，深化在地關懷並落實USR。","成果照片":"C006-1,C006-2"},
+  {"序號":"007","六大主軸":"社會共好","課程名稱":"藝術輔療與高齡社會服務","課綱連結":"","開課單位":"社工系","開課學期":"112-1\n113-1\n114-1\n115-1","必選修別":"選","授課教師":"劉素芬\n林子晴","全/半學年":"半","學分數":"3","授課語別":"中文","課程特色":"結合藝術輔療、高齡服務與社區長者互動，培養社會實踐能力。","成果照片":"C007-1,C007-2"},
+  {"序號":"014","六大主軸":"實作體驗","課程名稱":"校園植物認識","課綱連結":"","開課單位":"通識中心","開課學期":"112-1\n113-1\n114-1","必選修別":"通","授課教師":"陳湘繁","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"透過校園戶外觀察與數位分享認識植物、生態與環境變遷。","成果照片":"C014"},
+  {"序號":"015","六大主軸":"實作體驗","課程名稱":"綠設計與木作藝術","課綱連結":"","開課單位":"通識中心","開課學期":"112-1\n113-2\n114-1\n114-2","必選修別":"通","授課教師":"吳宜紋\n郭家宏","全/半學年":"半","學分數":"3","授課語別":"中文","課程特色":"從材料、備料與裁切到作品完成，以做中學體驗工藝與綠設計。","成果照片":"C015-1,C015-2"},
+  {"序號":"016","六大主軸":"實作體驗","課程名稱":"綠木家具設計實務","課綱連結":"","開課單位":"通識中心","開課學期":"112-1\n112-2\n113-1\n114-1\n114-2\n115-1","必選修別":"通","授課教師":"趙南開","全/半學年":"半","學分數":"3","授課語別":"中文","課程特色":"由家具研究延伸至實際製作，完成具設計概念的木工作品。","成果照片":"C016-1,C016-2"},
+  {"序號":"024","六大主軸":"自主探索","課程名稱":"數位自學課程","課綱連結":"","開課單位":"公共事務學院、人文學院、電機資訊學院、永續創新國際學院所屬相關系所及學程","開課學期":"111學年度起持續辦理","必選修別":"專業選修或自由選修，依各開課單位課程規劃辦理","授課教師":"由各開課單位指定課程審查及學分認列","全/半學年":"","學分數":"每門課程1至3學分，依各課程核定結果辦理；學生最多可認列6學分畢業學分","授課語別":"中文或英文，依國際線上課程內容而定","課程特色":"引進國際線上課程並建立學分認列，支持學生彈性自主跨域學習。","成果照片":"C024"},
+  {"序號":"025","六大主軸":"跨域創新","課程名稱":"居家環境與風水文化","課綱連結":"","開課單位":"通識中心","開課學期":"112-1\n112-2\n113-1\n113-2\n114-1\n114-2","必選修別":"通","授課教師":"林秋綿","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"將不動產城鄉環境專業與傳統風水文化及生活居住議題結合。","成果照片":""},
+  {"序號":"026","六大主軸":"跨域創新","課程名稱":"國際學術專題交流與實踐\n（一）、（二）","課綱連結":"","開課單位":"歷史系","開課學期":"112-1\n112-2\n113-1\n113-2\n114-1\n114-2","必選修別":"選","授課教師":"蔡龍保\n簡佑丞\n鄭仲棠","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"與日韓大學進行雙向研修、英文學術報告及歷史文化交流。","成果照片":"C026-1,C026-2"},
+  {"序號":"037","六大主軸":"永續職能","課程名稱":"海山地區的藝術與文化創意產業","課綱連結":"","開課單位":"歷史系","開課學期":"114-2\n115-1","必選修別":"通","授課教師":"楊凡逸","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"本課程以海山地區為核心，結合文化案例研究、田野調查與創意實作，探索地方歷史、藝術文化資產及文創產業，培養學生文化保存、策展實務與跨域思考能力。","成果照片":"C037-1"},
+  {"序號":"038","六大主軸":"永續職能","課程名稱":"博物館學導論","課綱連結":"","開課單位":"歷史系","開課學期":"115-1","必選修別":"通","授課教師":"楊凡逸","全/半學年":"半","學分數":"2","授課語別":"中文","課程特色":"本課程結合博物館學理論與三峽地區文化設施參訪，介紹博物館的定位、典藏、展示、教育及管理等面向，培養學生文化理解與資源運用能力，提升文化近用意識。","成果照片":"C038"}
+];
+
+/* ---------------- 以下為程式，一般不需修改 ---------------- */
+(function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("yr").textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-link]").forEach(a=>{
+  const url = LINKS[a.dataset.link];
+  if(url && url !== "#"){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+});
+const menuBtn = $("menuBtn"), nav = $("nav");
+menuBtn.addEventListener("click", ()=>{ const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+
+/* ---------- CSV 解析（支援引號、儲存格內換行） ---------- */
+function parseCSV(text){
+  const rows = []; let row = [], cell = "", q = false;
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(q){
+      if(ch === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if(ch === '"') q = true;
+    else if(ch === ","){ row.push(cell); cell = ""; }
+    else if(ch === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if(ch !== "\r") cell += ch;
+  }
+  if(cell !== "" || row.length){ row.push(cell); rows.push(row); }
+  // 找到含「課程名稱」的那一列當標題列（可容許上方有大標題列）
+  const h = rows.findIndex(r => r.some(c => c.includes("課程名稱")));
+  if(h < 0) throw new Error("找不到標題列");
+  const head = rows[h].map(c => c.replace(/\s+/g,"").replace(/\(.*?\)|（.*?）/g,""));
+  return rows.slice(h+1).filter(r => r.some(c => c.trim())).map(r => {
+    const o = {}; head.forEach((k,i) => { if(k) o[k] = r[i] ?? ""; }); return o;
+  });
+}
+
+/* ---------- 欄位整理 ---------- */
+const pick = (o, ...keys) => { for(const k of keys){ for(const ok in o){ if(ok.replace(/\s+/g,"").startsWith(k)) return String(o[ok] ?? "").trim(); } } return ""; };
+const lines = s => String(s||"").split(/\r?\n|；/).map(x=>x.trim()).filter(Boolean);
+const TYPE_LABEL = { "選":"選修", "必":"必修", "通":"通識" };
+
+function photoUrl(tok){
+  tok = tok.trim();
+  const drive = tok.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);
+  if(drive) return [`https://drive.google.com/thumbnail?id=${drive[1]}&sz=w1600`];
+  if(/^https?:\/\//i.test(tok)) return [tok];
+  if(/\.(jpe?g|png|webp|gif)$/i.test(tok)) return [PHOTO_DIR + tok];
+  return [".jpg",".png",".jpeg",".JPG",".PNG",".webp"].map(ext => PHOTO_DIR + tok + ext);
+}
+
+function normalize(raw){
+  const axisName = pick(raw,"六大主軸","主軸");
+  const axis = AXES.find(a => axisName.includes(a.name)) || null;
+  const termRaw = pick(raw,"開課學期","學期");
+  const terms = (termRaw.match(/\d{2,3}-[12]/g) || []);
+  const credit = pick(raw,"學分數","學分");
+  const type = pick(raw,"必選修別","修別");
+  const units = lines(pick(raw,"開課單位"));
+  const noRaw = pick(raw,"序號").trim();
+  // 依序號對應替代照片：002 → photos/C002.jpg（不再使用試算表「成果照片」欄的舊檔名）
+  const photos = /^\d+$/.test(noRaw) ? ["C" + noRaw.padStart(3,"0")] : [];
+  return {
+    no: pick(raw,"序號"),
+    axis, axisName,
+    name: pick(raw,"課程名稱").replace(/\s*\n\s*/g," "),
+    link: pick(raw,"課綱連結","課綱網址"),
+    units, unitText: units.join("、"),
+    termRaw, terms, ongoing: terms.length === 0 && !!termRaw,
+    type, typeShort: type.length <= 2 ? (TYPE_LABEL[type] || type) : "其他",
+    teachers: lines(pick(raw,"授課教師","教師")),
+    year: pick(raw,"全/半學年","全半學年"),
+    credit, creditShort: /^\d+(\.\d+)?$/.test(credit) ? credit : "其他",
+    lang: pick(raw,"授課語別","語別"),
+    feature: pick(raw,"課程特色","課程內容"),
+    photos: photos.map(photoUrl),
+    show: !/^(否|n|no|隱藏)$/i.test(pick(raw,"上架","顯示"))
+  };
+}
+
+/* ---------- 狀態 ---------- */
+let COURSES = [];
+const state = { axis:"all", q:"", unit:"", term:"", type:"", credit:"" };
+
+function readURL(){
+  const p = new URLSearchParams(location.search);
+  const ax = p.get("axis") || "";
+  const hit = AXES.find(a => a.key === ax || a.name === ax);
+  state.axis = hit ? hit.key : "all";
+  ["q","unit"].forEach(k => state[k] = p.get(k) || "");
+}
+function writeURL(){
+  const p = new URLSearchParams();
+  if(state.axis !== "all") p.set("axis", state.axis);
+  ["q","unit","term","type","credit"].forEach(k => { if(state[k]) p.set(k, state[k]); });
+  const s = p.toString();
+  history.replaceState(null, "", location.pathname + (s ? "?"+s : "") + location.hash);
+}
+
+/* ---------- 篩選 ---------- */
+function matches(c, ignoreAxis){
+  if(!ignoreAxis && state.axis !== "all" && (!c.axis || c.axis.key !== state.axis)) return false;
+  if(state.unit && !c.units.includes(state.unit)) return false;
+  if(state.term && !(c.terms.includes(state.term) || c.ongoing)) return false;
+  if(state.type && c.typeShort !== state.type) return false;
+  if(state.credit && c.creditShort !== state.credit) return false;
+  if(state.q){
+    const hay = [c.name,c.no,c.axisName,c.unitText,c.teachers.join(" "),c.feature,c.lang,c.type].join(" ").toLowerCase();
+    if(!state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+const hl = s => {
+  s = esc(s);
+  if(!state.q) return s;
+  state.q.split(/\s+/).filter(Boolean).forEach(w => {
+    const re = new RegExp("(" + esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi");
+    s = s.replace(re,"<mark>$1</mark>");
+  });
+  return s;
+};
+
+/* ---------- 建立篩選選單 ---------- */
+function fillSelect(el, label, values, fmt){
+  el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${esc(v)}">${esc(fmt ? fmt(v) : v)}</option>`).join("");
+}
+function buildFilters(){
+  const uniq = arr => [...new Set(arr)].filter(Boolean);
+  const units = uniq(COURSES.flatMap(c=>c.units)).sort((a,b)=>a.length-b.length || a.localeCompare(b,"zh-Hant"));
+  const terms = uniq(COURSES.flatMap(c=>c.terms)).sort((a,b)=>b.localeCompare(a));
+  const order = ["必修","選修","通識","其他"];
+  const oi = v => { const i = order.indexOf(v); return i<0 ? 50 : i; };
+  const types = uniq(COURSES.map(c=>c.typeShort)).sort((a,b)=>oi(a)-oi(b));
+  const credits = uniq(COURSES.map(c=>c.creditShort)).sort((a,b)=>(a==="其他")-(b==="其他") || a-b);
+  fillSelect($("fUnit"),"全部開課單位",units);
+  [["fUnit","unit"]].forEach(([id,k])=>{
+    const el = $(id); el.value = state[k]; if(el.value !== state[k]) state[k] = "";
+    el.onchange = () => { state[k] = el.value; update(); };
+  });
+  $("q").value = state.q;
+}
+
+function buildAxes(){
+  const box = $("axes");
+  const items = [{key:"all",name:"全部課程",color:"var(--navy)"}].concat(AXES);
+  box.innerHTML = items.map(a => `
+    <button class="axis" type="button" data-key="${a.key}" style="--c:${a.color}" aria-pressed="false">
+      <span class="ic">${a.icon ? `<img src="${a.icon}" alt="">` : `<span class="all-ic">全</span>`}</span>
+      <b>${a.name}</b><small data-n></small>
+    </button>`).join("");
+  box.querySelectorAll(".axis").forEach(b => b.addEventListener("click", ()=>{
+    state.axis = b.dataset.key; update();
+    const r = $("results").getBoundingClientRect().top;
+    if(r > innerHeight*.7 || r < 0) document.querySelector(".axes").scrollIntoView({behavior: reduce?"auto":"smooth"});
+  }));
+}
+
+/* ---------- 卡片 ---------- */
+function coverHTML(c){
+  if(c.photos.length){
+    const [first, ...rest] = c.photos[0];
+    return `<img src="${esc(first)}" data-alts="${esc(rest.join("|"))}" data-fallback="${esc(c.axis ? c.axis.scene : "")}" alt="${esc(c.name)} 課程情境圖" loading="lazy">
+            <span class="ph">課程情境圖</span>`;
+  }
+  return `<img class="illus" src="${esc(c.axis ? c.axis.scene : "images/hero_main.png")}" alt="" loading="lazy"><span class="ph illus">主軸示意圖</span>`;
+}
+function cardHTML(c){
+  const meta = [
+    c.unitText ? `<span class="k" title="${esc(c.unitText)}">${hl(c.unitText)}</span>` : "",
+    c.creditShort !== "其他" ? `<span>${esc(c.credit)} 學分</span>` : (c.credit ? `<span>學分依核定</span>` : ""),
+    c.type ? `<span>${esc(c.typeShort === "其他" ? "修別依規劃" : c.typeShort)}</span>` : "",
+    c.terms.includes(CURRENT_TERM) ? `<span class="k">${CURRENT_TERM} 開課</span>` : (c.ongoing ? `<span class="k">持續辦理</span>` : "")
+  ].join("");
+  return `<button class="card" type="button" data-no="${esc(c.no)}" style="--c:${c.axis ? c.axis.color : "var(--navy)"}">
+    <div class="pic">${coverHTML(c)}<span class="badge">${esc(c.axisName)}</span></div>
+    <div class="bd">
+      <div class="no">課程序號 ${esc(c.no)}</div>
+      <h3>${hl(c.name)}</h3>
+      <div class="meta">${meta}</div>
+      <p class="desc">${hl(c.feature)}</p>
+      <div class="ft"><span class="tch">授課教師｜${hl(c.teachers.join("、") || "—")}</span><span class="go">查看詳情 →</span></div>
+    </div></button>`;
+}
+
+/* 圖片載入失敗時依序嘗試其他副檔名，最後改用主軸示意圖 */
+document.addEventListener("error", e => {
+  const img = e.target;
+  if(img.tagName !== "IMG" || img.dataset.alts === undefined) return;
+  const alts = img.dataset.alts ? img.dataset.alts.split("|") : [];
+  if(alts.length){ img.dataset.alts = alts.slice(1).join("|"); img.src = alts[0]; }
+  else if(img.dataset.fallback && !img.src.endsWith(img.dataset.fallback)){ img.classList.add("illus"); img.src = img.dataset.fallback; delete img.dataset.alts; }
+}, true);
+
+/* ---------- 畫面更新 ---------- */
+function update(){
+  writeURL();
+  const visible = COURSES.filter(c => matches(c));
+  // 主軸按鈕狀態與數量（數量反映其他篩選條件）
+  document.querySelectorAll(".axis").forEach(b => {
+    const k = b.dataset.key;
+    const n = COURSES.filter(c => matches(c,true) && (k==="all" || (c.axis && c.axis.key===k))).length;
+    b.querySelector("[data-n]").textContent = n + " 門課程";
+    b.setAttribute("aria-pressed", k === state.axis);
+  });
+  ["fUnit"].forEach(id => $(id).classList.toggle("set", !!$(id).value));
+
+  $("count").innerHTML = `找到 <b>${visible.length}</b> 門特色課程`;
+  const tags = [];
+  if(state.axis !== "all") tags.push(["axis", AXES.find(a=>a.key===state.axis).name]);
+  if(state.q) tags.push(["q", "「"+state.q+"」"]);
+  if(state.unit) tags.push(["unit", state.unit.length>12 ? state.unit.slice(0,12)+"…" : state.unit]);
+  if(state.term) tags.push(["term", state.term]);
+  if(state.type) tags.push(["type", state.type]);
+  if(state.credit) tags.push(["credit", state.credit==="其他" ? "其他學分" : state.credit+" 學分"]);
+  $("activeTags").innerHTML = tags.map(([k,t]) => `<button type="button" data-k="${k}" aria-label="移除條件 ${esc(t)}">${esc(t)}</button>`).join("")
+    + (tags.length ? `<button type="button" class="reset" data-k="all">清除全部</button>` : "");
+  $("activeTags").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if(k === "all"){ Object.assign(state,{axis:"all",q:"",unit:"",term:"",type:"",credit:""}); $("q").value=""; $("fUnit").value=""; }
+    else if(k === "axis") state.axis = "all";
+    else { state[k] = ""; if(k==="q") $("q").value = ""; else if(k==="unit") $("fUnit").value = ""; }
+    update();
+  });
+
+  const res = $("results");
+  if(!visible.length){
+    res.innerHTML = `<div class="empty"><img src="images/courses_empty.png" onerror="this.onerror=null;this.src='images/icon_03_explore.png'" alt="">
+      <h3>這條路線暫時沒有課程</h3><p>試試換個關鍵字，或放寬篩選條件再出發。</p>
+      <button type="button" id="clearAll">清除所有篩選</button></div>`;
+    $("clearAll").onclick = () => { Object.assign(state,{axis:"all",q:"",unit:"",term:"",type:"",credit:""}); buildFilters(); update(); };
+    return;
+  }
+  const groups = AXES.map(a => ({a, list: visible.filter(c => c.axis && c.axis.key === a.key)})).filter(g => g.list.length);
+  const other = visible.filter(c => !c.axis);
+  if(other.length) groups.push({a:{key:"other",name:"其他特色課程",en:"MORE COURSES",color:"var(--navy)",desc:"",icon:"images/entry_explorer.png"}, list:other});
+  res.innerHTML = groups.map(({a,list}) => `
+    <section class="group" style="--c:${a.color}" aria-label="${esc(a.name)}">
+      <div class="ghead"><img src="${a.icon}" alt="">
+        <div class="t"><div class="en">${a.en}</div><h2>${a.name}</h2><p>${esc(a.desc)}</p></div>
+        <span class="cnt">${list.length} 門</span></div>
+      <div class="cards">${list.map(cardHTML).join("")}</div>
+    </section>`).join("");
+  res.querySelectorAll(".card").forEach(b => b.addEventListener("click", () => openCourse(b.dataset.no)));
+}
+
+/* ---------- 詳細資訊 ---------- */
+const dlg = $("dlg");
+let gal = { list:[], i:0 };
+function openCourse(no){
+  const c = COURSES.find(x => x.no === no); if(!c) return;
+  const box = $("dlgBox");
+  const hasPhoto = c.photos.length > 0;
+  gal = { list: hasPhoto ? c.photos : [[c.axis ? c.axis.scene : "images/hero_main.png"]], i:0 };
+  box.style.setProperty("--c", c.axis ? c.axis.color : "var(--navy)");
+  const termsHTML = c.terms.length
+    ? `<div class="terms">${c.terms.map(t=>`<span class="${t===CURRENT_TERM?"now":""}">${t}${t===CURRENT_TERM?"（本學期）":""}</span>`).join("")}</div>`
+    : esc(c.termRaw || "—");
+  const row = (k,v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  box.innerHTML = `
+    <div class="gal ${hasPhoto?"":"illus"}">
+      <div class="main">
+        <img id="gImg" alt="">
+        ${gal.list.length>1 ? `<button class="nav-b prev" type="button" aria-label="上一張">‹</button><button class="nav-b next" type="button" aria-label="下一張">›</button><span class="count" id="gCount"></span>` : ""}
+        ${hasPhoto ? "" : `<span class="note">尚無課程情境圖，以「${esc(c.axisName)}」主軸示意圖呈現</span>`}
+      </div>
+      ${gal.list.length>1 ? `<div class="thumbs" id="gThumbs">${gal.list.map((p,i)=>`<button type="button" aria-label="第 ${i+1} 張照片"><img src="${esc(p[0])}" data-alts="${esc(p.slice(1).join("|"))}" alt=""></button>`).join("")}</div>` : ""}
+    </div>
+    <div class="info">
+      <button class="close" type="button" aria-label="關閉">×</button>
+      <div class="en">${esc(c.axisName)} ・ 課程序號 ${esc(c.no)}</div>
+      <h2 id="dTitle">${esc(c.name)}</h2>
+      <div class="feat"><b>課程內容｜</b>${esc(c.feature)}</div>
+      <dl>
+        ${row("授課教師", esc(c.teachers.join("、")))}
+        ${row("開課單位", esc(c.unitText))}
+        ${row("學分數", esc(c.credit) + (/^\d+$/.test(c.credit)?" 學分":""))}
+        ${row("必選修別", esc(TYPE_LABEL[c.type] || c.type))}
+        ${row("全／半學年", esc(c.year === "半" ? "半學年" : c.year === "全" ? "全學年" : c.year))}
+        ${row("授課語別", esc(c.lang))}
+        ${row("開課學期", termsHTML)}
+      </dl>
+      <div class="acts">
+        ${c.link ? `<a class="btn-c" href="${esc(c.link)}" target="_blank" rel="noopener">查看課綱 ↗</a>` : ""}
+        <button class="btn-o" type="button" id="copyLink">複製課程連結</button>
+      </div>
+    </div>`;
+  const show = i => {
+    gal.i = (i + gal.list.length) % gal.list.length;
+    const img = $("gImg"), p = gal.list[gal.i];
+    img.dataset.alts = p.slice(1).join("|"); img.dataset.fallback = c.axis ? c.axis.scene : "";
+    img.src = p[0]; img.alt = hasPhoto ? `${c.name} 課程情境圖` : `${c.axisName} 主軸示意插畫`;
+    if($("gCount")) $("gCount").textContent = `${gal.i+1} / ${gal.list.length}`;
+    box.querySelectorAll("#gThumbs button").forEach((b,k)=>b.classList.toggle("on",k===gal.i));
+  };
+  show(0);
+  box.querySelector(".prev")?.addEventListener("click",()=>show(gal.i-1));
+  box.querySelector(".next")?.addEventListener("click",()=>show(gal.i+1));
+  box.querySelectorAll("#gThumbs button").forEach((b,k)=>b.addEventListener("click",()=>show(k)));
+  box.querySelector(".close").addEventListener("click",()=>dlg.close());
+  $("copyLink").addEventListener("click", e => {
+    const url = location.href.split("#")[0] + "#C" + c.no;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+      ()=> e.target.textContent = "已複製 ✓", ()=> prompt("請複製此連結：", url));
+  });
+  dlg._keys = e => { if(e.key==="ArrowRight") show(gal.i+1); if(e.key==="ArrowLeft") show(gal.i-1); };
+  dlg.addEventListener("keydown", dlg._keys);
+  if(!dlg.open) dlg.showModal();
+  history.replaceState(null,"", location.pathname + location.search + "#C" + c.no);
+}
+dlg.addEventListener("close", ()=>{
+  dlg.removeEventListener("keydown", dlg._keys);
+  history.replaceState(null,"", location.pathname + location.search);
+});
+dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+
+/* ---------- 搜尋輸入 ---------- */
+let qt;
+$("q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(()=>{ state.q = e.target.value.trim(); update(); }, 180); });
+
+/* ---------- 其他互動 ---------- */
+const topBtn = $("topBtn");
+addEventListener("scroll", ()=> topBtn.classList.toggle("show", scrollY > 900), {passive:true});
+topBtn.onclick = () => scrollTo({top:0, behavior: reduce?"auto":"smooth"});
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("show"); io.unobserve(en.target); } }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ---------- 啟動：讀取試算表 → 失敗則用內建資料 ---------- */
+async function load(){
+  let raw = FALLBACK_COURSES;
+  if(SHEET_CSV_URL){
+    try{
+      const r = await fetch(SHEET_CSV_URL + (SHEET_CSV_URL.includes("?")?"&":"?") + "t=" + Date.now(), {cache:"no-store"});
+      if(!r.ok) throw new Error(r.status);
+      const rows = parseCSV(await r.text());
+      if(rows.length) raw = rows;
+    }catch(err){ console.warn("[課程探索誌] 讀取 Google 試算表失敗，改用內建資料：", err); }
+  }
+  COURSES = raw.map(normalize).filter(c => c.name && c.show);
+  const photoN = COURSES.reduce((s,c)=>s + c.photos.length, 0);
+  $("stats").innerHTML = `<div><b>6</b>大特色主軸</div>`;
+  readURL(); buildAxes(); buildFilters(); update();
+  const m = location.hash.match(/^#C(.+)$/);
+  if(m) openCourse(decodeURIComponent(m[1]));
+  else if(state.axis !== "all"){
+    // 從主網頁點六大主軸進來：自動捲到主軸按鈕，並讓選中的按鈕閃一下
+    requestAnimationFrame(()=>{
+      $("axesSec").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+      const on = document.querySelector(`.axis[data-key="${state.axis}"]`);
+      if(on && !reduce) on.classList.add("flash");
+    });
+  }
+}
+load();
+})();
+</script>
+</body>
+</html>

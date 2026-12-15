@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北大學習探索平台｜國立臺北大學教務處</title>
+<meta name="description" content="國立臺北大學教務處特色課程入口：科技賦能、跨域創新、永續職能、實作體驗、社會共好、自主探索六大特色課程，以及學習制度與教務 QA、自主學習提案。">
+<meta property="og:title" content="北大學習探索平台｜國立臺北大學教務處">
+<meta property="og:description" content="你的大學學習，有更多選擇。">
+<meta property="og:image" content="images/og_share.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f3a68'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='serif'%3E北%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f0; --paper:#ffffff; --ink:#24304a; --ink-soft:#5b6478; --line:#e8e1d4;
+  --navy:#1f3a68; --red:#c8504a; --gold:#d99a2b;
+  --c-tech:#3b6fb6; --c-cross:#d0679a; --c-sustain:#4b9a6a;
+  --c-practice:#e0853a; --c-social:#d4574f; --c-explore:#7a62b8;
+  --radius:22px; --shadow:0 10px 30px rgba(36,48,74,.08);
+  --serif:"Noto Serif TC","Noto Serif CJK TC",serif;
+  --sans:"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- 頁首 ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-family:var(--serif);font-size:19px;letter-spacing:.08em}
+.brand small{font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft)}
+.nav{display:flex;gap:6px}
+.nav a{font-size:14.5px;padding:8px 16px;border-radius:999px;transition:.2s}
+.nav a:hover{background:#efe8dc}
+.nav a.on{background:var(--navy);color:#fff}
+.menu-btn{display:none;border:0;background:none;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* ---------- 主視覺 ---------- */
+.hero{position:relative;padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:5px 14px;border:1px solid #e6c9c4;border-radius:999px;color:var(--red);background:#fff}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,5.2vw,62px);line-height:1.18;margin:18px 0 12px;letter-spacing:.03em}
+.hero h1 .grad{background:linear-gradient(90deg,#c8504a,#8a5bb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:20px;font-weight:700;margin-bottom:6px}
+.hero p.lead{color:var(--ink-soft);font-size:15.5px}
+.search{margin-top:26px;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow);max-width:520px}
+.search input{flex:1;border:0;outline:0;padding:0 18px;font:inherit;font-size:15px;background:transparent;min-width:0}
+.search button{border:0;background:var(--navy);color:#fff;font:inherit;font-weight:700;padding:10px 24px;border-radius:999px;cursor:pointer}
+.search button:hover{background:#16305a}
+.hot{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink-soft)}
+.hot button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 13px;cursor:pointer;color:var(--ink);transition:.2s}
+.hot button:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-2px)}
+.hot a{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 13px;color:var(--ink);text-decoration:none;transition:.2s}
+.hot a:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-2px)}
+.search-msg{font-size:13px;color:var(--red);margin-top:8px;min-height:1.2em}
+.hero-art{position:relative}
+.hero-art .frame{background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(36,48,74,.12);padding:14px;transform:rotate(1.2deg)}
+.hero-art img{border-radius:20px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hero-art .stat{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:10px 16px;font-size:12.5px;color:var(--ink-soft);animation:bob 5s ease-in-out infinite}
+.hero-art .stat b{display:block;font-family:var(--serif);font-size:24px;color:var(--ink);line-height:1.1}
+.hero-art .s1{left:-22px;bottom:34px}
+.hero-art .s2{right:-14px;top:-18px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* ---------- 標語橫幅 ---------- */
+.banner{margin:28px auto 0;border-radius:var(--radius);padding:30px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:linear-gradient(100deg,#fde3d6 0%,#fbeee2 45%,#e6e9f8 100%);position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;right:18%;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.35)}
+.banner h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px)}
+.banner p{color:var(--ink-soft);font-size:14.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 12px 10px 22px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:.2s;white-space:nowrap;position:relative;z-index:1}
+.btn span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px}
+.btn:hover{transform:translateY(-2px)}
+
+/* ---------- 三大入口 ---------- */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.entry{position:relative;background:var(--paper);border-radius:var(--radius);padding:30px 26px 26px;text-align:center;border:1.5px solid;transition:.25s;overflow:hidden}
+.entry::before{content:"";position:absolute;inset:0 0 auto 0;height:52%;opacity:.55;z-index:0}
+.entry>*{position:relative;z-index:1}
+.entry:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(36,48,74,.12)}
+.entry.qa{border-color:#bcd0ee}.entry.qa::before{background:linear-gradient(#e6effc,transparent)}
+.entry.ex{border-color:#efc2c0}.entry.ex::before{background:linear-gradient(#fde6e4,transparent)}
+.entry.pp{border-color:#f0d3a6}.entry.pp::before{background:linear-gradient(#fdf0dc,transparent)}
+.entry .tag{position:absolute;top:14px;right:14px;font-size:11px;padding:2px 10px;border-radius:999px;background:#eaf5e6;color:#4c8a43;border:1px solid #cfe5c8}
+.entry img{width:120px;height:120px;margin:0 auto 6px;object-fit:contain}
+.entry .kicker{font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
+.entry h3{font-family:var(--serif);font-size:23px;margin:2px 0 6px}
+.entry p{font-size:14px;color:var(--ink-soft);min-height:3.4em}
+.entry .go{margin:16px auto 0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;transition:.25s}
+.entry:hover .go{transform:translateX(4px)}
+.qa .go{background:#2c548f}.ex .go{background:var(--red)}.pp .go{background:var(--gold)}
+
+/* ---------- 六大特色課程（C 弧形） ---------- */
+.explorer{padding:90px 0 70px;position:relative}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head small{letter-spacing:.32em;font-size:12px;color:var(--ink-soft)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);margin:4px 0}
+.sec-head p{color:var(--ink-soft)}
+.stage{position:relative;width:100%;aspect-ratio:1160/720;margin-top:10px}
+.stage svg.arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arc .base{fill:none;stroke:#c9bba3;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;animation:flow 22s linear infinite}
+.arc .outer{fill:none;stroke:#eadfcd;stroke-width:1.2;stroke-dasharray:1 7;stroke-linecap:round;animation:flow 40s linear infinite reverse}
+.arc .glow{fill:none;stroke-width:5;stroke-linecap:round;opacity:.9;transition:stroke .5s}
+.arc .spoke{stroke:#e3d9c8;stroke-width:1.2;stroke-dasharray:3 5;transition:stroke .4s,stroke-width .4s}
+.arc .spoke.on{stroke-width:2.2;stroke-dasharray:none}
+.arc .runner{transition:fill .5s}
+.arc .spark{animation:twinkle 3s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-240}}
+@keyframes twinkle{50%{opacity:.15}}
+
+.hub{position:absolute;left:32.76%;top:50%;width:16.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;
+  box-shadow:0 0 0 10px rgba(255,255,255,.6),0 14px 40px rgba(36,48,74,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}
+.hub::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1.5px dashed #e2d6c3;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub img{width:42%;height:auto}
+.hub b{font-family:var(--serif);font-size:clamp(14px,1.6vw,19px)}
+.hub small{font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft)}
+
+.node{position:absolute;transform:translate(-50%,-50%);width:10.6%;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);z-index:3;
+  animation:float 6s ease-in-out infinite}
+.node:nth-of-type(2n){animation-delay:-3s}
+@keyframes float{50%{margin-top:-9px}}
+.node .bubble{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(36,48,74,.08);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s;border:2px solid transparent}
+.node .bubble img{width:78%;height:78%;object-fit:contain;transition:transform .4s}
+.node .num{position:absolute;top:2%;left:4%;width:26px;height:26px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;
+  background:var(--c);opacity:0;transform:scale(.4);transition:.3s}
+.node .lbl{font-family:var(--serif);font-weight:700;font-size:clamp(14px,1.45vw,18px);letter-spacing:.06em;position:relative;padding:0 8px 4px;background:var(--bg);border-radius:8px;z-index:1}
+.node .lbl::after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:3px;border-radius:3px;background:var(--c);opacity:.45;transition:.3s}
+.node:hover .bubble{transform:scale(1.06)}
+.node .go-hint{font-size:11.5px;color:var(--c);opacity:0;transform:translateY(-4px);transition:.25s;white-space:nowrap}
+.node:hover .go-hint,.node.on .go-hint,.node:focus-visible .go-hint{opacity:1;transform:none}
+.node:hover .bubble img{transform:rotate(-4deg) scale(1.05)}
+.node.on .bubble{transform:scale(1.14);border-color:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 16%,transparent),0 14px 30px rgba(36,48,74,.16)}
+.node.on .num{opacity:1;transform:scale(1)}
+.node.on .lbl{color:var(--c)}
+.node.on .lbl::after{opacity:1;left:0;right:0}
+.node:focus-visible{outline:none}
+.node:focus-visible .bubble{outline:3px solid var(--navy);outline-offset:4px}
+
+.detail{position:absolute;left:57%;right:0;top:50%;transform:translateY(-50%);background:#fff;border-radius:26px;box-shadow:0 24px 60px rgba(36,48,74,.13);overflow:hidden;z-index:4;
+  border-top:5px solid var(--c);transition:border-color .5s}
+.detail .pic{position:relative;height:230px;background:color-mix(in srgb,var(--c) 7%,#fff);overflow:hidden}
+.detail .pic img{width:100%;height:100%;object-fit:contain;padding:10px 0 0;transition:opacity .45s,transform .8s}
+.detail .body{padding:22px 30px 26px}
+.detail .en{font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--c)}
+.detail h3{font-family:var(--serif);font-size:30px;margin:2px 0 8px}
+.detail p{color:var(--ink-soft);font-size:15px;min-height:4.8em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chips span{font-size:12.5px;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.detail .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#fff;font-weight:700;font-size:14.5px;padding:11px 22px;border-radius:999px;transition:.25s}
+.cta:hover{filter:brightness(1.08);transform:translateX(3px)}
+.ctrl{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}
+.dots button{width:9px;height:9px;border-radius:9px;border:0;background:#ddd5c8;cursor:pointer;transition:.3s;padding:0}
+.dots button.on{width:28px;background:var(--c)}
+.arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--ink);transition:.2s}
+.arrow:hover{border-color:var(--c);color:var(--c)}
+.timer{position:absolute;left:0;bottom:0;height:3px;background:var(--c);width:0}
+.fade-in{animation:fadeUp .5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- 結尾 ---------- */
+.closing{padding:20px 0 70px}
+.closing .box{border-radius:var(--radius);background:var(--navy);color:#fff;padding:38px 44px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+.closing .box::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);right:-60px;top:-120px}
+.closing h2{font-family:var(--serif);font-size:26px}
+.closing p{opacity:.8;font-size:14.5px}
+.closing .links{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.closing .links a{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 18px;font-size:14px;transition:.2s}
+.closing .links a:hover{background:#fff;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--ink-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- 進場動畫 ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- 響應式 ---------- */
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:560px}
+  .entries{grid-template-columns:1fr}
+  .stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:18px}
+  .stage svg.arc,.hub{display:none}
+  .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+  .node{position:static;transform:none;width:auto;animation:none}
+  .node .bubble{width:86px;margin:0 auto}
+  .node.on .bubble{transform:scale(1.06)}
+  .detail{position:relative;left:auto;top:auto;transform:none}
+}
+@media (max-width:720px){
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 20px 18px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .menu-btn{display:block}
+  .banner{flex-direction:column;align-items:flex-start;padding:26px}
+  .hero-art .s1{left:6px}.hero-art .s2{right:6px}
+  .detail .pic{height:180px}
+  .detail .body{padding:20px}
+  .closing .box{padding:30px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="國立臺北大學 教務處">
+      <b>國立臺北大學</b>
+      <small>NATIONAL TAIPEI UNIVERSITY ・ 教務處</small>
+    </a>
+    <button class="menu-btn" aria-label="開啟選單" aria-expanded="false" id="menuBtn">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#top" class="on">首頁</a>
+      <a href="courses_v2.html">探索特色課程</a>
+      <a href="#" data-link="qa">學習制度與教務 QA</a>
+      <a href="self-learning_v2.html">自主學習提案</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 主視覺 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><i></i>NTPU Learning Hub ・ 教務處課務組</span>
+        <h1><span class="grad">北大</span>學習<br>探索平台</h1>
+        <div class="sub">你的大學學習，有更多選擇</div>
+        <p class="lead">探索北大特色課程、認識彈性學習制度、發展自主學習計畫，打造屬於自己的大學學習路徑。</p>
+        <form class="search" id="searchForm" role="search">
+          <input id="q" type="search" placeholder="搜尋課程、學習資源或關鍵字……" aria-label="搜尋">
+          <button type="submit">搜尋</button>
+        </form>
+        <div class="search-msg" id="searchMsg" aria-live="polite"></div>
+        <div class="hot">熱門探索：
+          <button type="button" data-q="AI">AI</button>
+          <button type="button" data-q="永續">永續</button>
+          <button type="button" data-q="跨域">跨域</button>
+          <button type="button" data-q="實作">實作</button>
+          <button type="button" data-q="社會實踐">社會實踐</button>
+          <a href="self-learning_v2.html">自主學習</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="frame"><img src="images/hero_main.png" alt="臺北大學校園水彩插畫，學生在校園中漫步探索"></div>
+        <div class="stat s1"><b>6</b>大特色課程類別</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 標語＋三大入口 -->
+  <section class="wrap">
+    <div class="banner reveal">
+      <div>
+        <h2>你的學習，不只有一種可能。</h2>
+        <p>從興趣出發，用課程串起專業、實作與社會連結，自主規劃你的學習地圖。</p>
+      </div>
+      <a class="btn" href="#explorer">探索六大特色課程 <span>↓</span></a>
+    </div>
+
+    <div class="entries">
+      <a class="entry ex reveal" href="#explorer">
+        <img src="images/entry_explorer.png" alt="">
+        <div class="kicker">北大有哪些值得一試的課程？</div>
+        <h3>探索特色課程</h3>
+        <p>AI、跨域、永續、實作等特色課程，發現系上必修之外的更多學習選擇。</p>
+        <div class="go">↓</div>
+      </a>
+      <a class="entry qa reveal" href="#" data-link="qa">
+        <img src="images/entry_qa.png" alt="">
+        <div class="kicker">我可以如何規劃自己的修課路徑？</div>
+        <h3>學習制度與教務 QA</h3>
+        <p>選課、學分、成績、畢業條件等修課規定與常見問題，一次找到答案。</p>
+        <div class="go">→</div>
+      </a>
+      <a class="entry pp reveal" href="self-learning_v2.html">
+        <img src="images/entry_proposal.png" alt="">
+        <div class="kicker">學校沒有我想上的課，怎麼辦？</div>
+        <h3>自主學習提案</h3>
+        <p>從興趣出發自主提案、組隊學習；還有走讀臺灣的壯遊課程與無界學習。</p>
+        <div class="go">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 六大特色課程 C 弧形 -->
+  <section class="explorer" id="explorer">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <small>NTPU COURSE EXPLORER</small>
+        <h2>探索特色課程｜六大特色課程類別</h2>
+        <p>點選任一類別，看看它能帶你去哪裡。</p>
+      </div>
+
+      <div class="stage reveal" id="stage">
+        <svg class="arc" id="arcSvg" viewBox="0 0 1160 720" aria-hidden="true"></svg>
+        <div class="hub">
+          <img src="images/entry_explorer.png" alt="">
+          <b>特色課程</b>
+          <small>SIX FEATURES</small>
+        </div>
+        <div class="nodes" id="nodes" role="tablist" aria-label="六大特色課程"></div>
+
+        <article class="detail" id="detail" role="tabpanel" aria-live="polite">
+          <div class="pic"><img id="dImg" src="" alt=""></div>
+          <div class="body">
+            <div class="en" id="dEn"></div>
+            <h3 id="dTitle"></h3>
+            <p id="dDesc"></p>
+            <div class="chips" id="dChips"></div>
+            <div class="row">
+              <a class="cta" id="dLink" href="#">查看課程 →</a>
+              <div class="ctrl">
+                <button class="arrow" id="prev" aria-label="上一類">‹</button>
+                <div class="dots" id="dots"></div>
+                <button class="arrow" id="next" aria-label="下一類">›</button>
+              </div>
+            </div>
+          </div>
+          <div class="timer" id="timer"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="box reveal">
+        <div>
+          <h2>找到你的學習路徑了嗎？</h2>
+          <p>想了解修課規定，先看學習制度與教務 QA；有自己的想法，就到自主學習提案提出來。</p>
+        </div>
+        <div class="links">
+          <a href="#" data-link="qa">學習制度與教務 QA</a>
+          <a href="self-learning_v2.html">自主學習提案</a>
+          <a href="#explorer">回到六大特色課程</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>國立臺北大學 教務處 課務組</span>
+    <span>© <span id="yr"></span> National Taipei University. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+/* ======================================================
+   ★ 要修改的地方都在這裡 ★
+   1. LINKS：各入口的網址（目前是 "#"，請換成正式網址）
+   2. CATEGORIES：六大特色課程的文案、標籤、圖片、連結
+   ====================================================== */
+const LINKS = {
+  qa: "https://sites.google.com/gm.ntpu.edu.tw/ntpu-stqa/%E9%A6%96%E9%A0%81",   // 教務 QA（已有網頁）
+  proposal: "self-learning_v2.html"   // 自主學習提案
+};
+
+const CATEGORIES = [
+  { key:"tech", name:"科技賦能", en:"TECH EMPOWERMENT", color:"var(--c-tech)",
+    desc:"結合 AI、資料科學與數位工具，讓各領域的學生都能運用科技解決問題，提升專業競爭力。",
+    tags:["AI 應用","資料分析","程式設計","數位素養"],
+    icon:"images/icon_01_tech.png", scene:"images/scene_01_tech.png", link:"courses_v2.html?axis=tech" },
+  { key:"cross", name:"跨域創新", en:"CROSS-DISCIPLINARY INNOVATION", color:"var(--c-cross)",
+    desc:"打破學院界線，透過微學程、跨領域專題與共授課程整合多元觀點，培養解決複雜問題的創新思維。",
+    tags:["微學程","跨域專題","設計思考","共授課程"],
+    icon:"images/icon_02_cross.png", scene:"images/scene_02_cross.png", link:"courses_v2.html?axis=cross" },
+  { key:"sustain", name:"永續職能", en:"SUSTAINABILITY & CAREER", color:"var(--c-sustain)",
+    desc:"對接 SDGs 與 ESG 趨勢，結合產業實務與職涯培力，養成面向未來的綠色職能與就業力。",
+    tags:["SDGs","ESG","產學合作","職涯培力"],
+    icon:"images/icon_06_sustain.png", scene:"images/scene_06_sustain.png", link:"courses_v2.html?axis=sustain" },
+  { key:"practice", name:"實作體驗", en:"HANDS-ON LEARNING", color:"var(--c-practice)",
+    desc:"走出教室動手做，透過實驗、實習、創客與場域實作，把知識轉化為真正帶得走的能力。",
+    tags:["創客實作","實習","場域學習","專題製作"],
+    icon:"images/icon_04_practice.png", scene:"images/scene_04_practice.png", link:"courses_v2.html?axis=practice" },
+  { key:"social", name:"社會共好", en:"SOCIAL IMPACT", color:"var(--c-social)",
+    desc:"以服務學習與地方創生連結三峽及周邊社區，在參與中實踐公民責任，讓學習成為改變的力量。",
+    tags:["服務學習","地方創生","USR","社會實踐"],
+    icon:"images/icon_05_social.png", scene:"images/scene_05_social.png", link:"courses_v2.html?axis=social" },
+  { key:"explore", name:"自主探索", en:"SELF-DIRECTED EXPLORATION", color:"var(--c-explore)",
+    desc:"依照興趣規劃自己的學習地圖，透過自主學習、彈性學分與探索課程，找到屬於自己的學習節奏。",
+    tags:["自主學習","彈性學分","興趣探索","學習地圖"],
+    icon:"images/icon_03_explore.png", scene:"images/scene_03_explore.png", link:"courses_v2.html?axis=explore" }
+];
+
+const AUTOPLAY_MS = 6000;   // 自動輪播間隔（毫秒），設 0 則關閉
+
+/* ---------------- 以下為程式，一般不需修改 ---------------- */
+(function(){
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // 外部連結
+  document.querySelectorAll("[data-link]").forEach(a=>{
+    const url = LINKS[a.dataset.link];
+    if(url && url !== "#"){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  });
+
+  // 手機選單
+  const menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+  menuBtn.addEventListener("click", ()=>{
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+
+  // ---- C 弧形幾何（座標系 1160 x 680）----
+  const CX = 380, CY = 360, R = 292;
+  const START = 68, END = 292;                       // 角度：開口朝右的 C
+  const N = CATEGORIES.length;
+  const angles = CATEGORIES.map((_,i)=> START + (END-START)*i/(N-1));
+  const pt = (deg, r=R)=>{ const a = deg*Math.PI/180; return [CX + r*Math.cos(a), CY - r*Math.sin(a)]; };
+
+  const svg = document.getElementById("arcSvg");
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); svg.appendChild(e); return e; };
+  const arcPath = (r)=>{ const [x1,y1]=pt(START-8,r), [x2,y2]=pt(END+8,r); return `M${x1},${y1} A${r},${r} 0 1 0 ${x2},${y2}`; };
+
+  mk("path",{d:arcPath(R+48), class:"outer"});
+  const spokes = angles.map(a=>{ const [x,y]=pt(a,R-58); const [hx,hy]=pt(a,112); return mk("line",{x1:hx,y1:hy,x2:x,y2:y,class:"spoke"}); });
+  mk("path",{d:arcPath(R), class:"base"});
+  const glow = mk("path",{d:"", class:"glow"});
+  // 點點星光
+  for(let i=0;i<14;i++){
+    const a = START-6 + Math.random()*(END-START+12), r = R + (Math.random()*90-45);
+    const [x,y] = pt(a,r);
+    const c = mk("circle",{cx:x,cy:y,r:(Math.random()*2.4+1).toFixed(1),fill:["#f2b8a2","#b9c8ec","#f3d38b","#c7e2c4","#dcc8ef"][i%5],class:"spark"});
+    c.style.animationDelay = (-Math.random()*3).toFixed(2)+"s";
+  }
+  const runner = mk("circle",{r:9,class:"runner"});
+  const runnerHalo = mk("circle",{r:18,opacity:.22,class:"runner"});
+
+  // 節點
+  const nodesBox = document.getElementById("nodes");
+  const dots = document.getElementById("dots");
+  const nodes = CATEGORIES.map((c,i)=>{
+    const [x,y] = pt(angles[i]);
+    const b = document.createElement("button");
+    b.className = "node"; b.type = "button";
+    b.setAttribute("role","tab"); b.setAttribute("aria-label", c.name);
+    b.style.left = (x/1160*100)+"%"; b.style.top = (y/720*100)+"%";
+    b.style.setProperty("--c", c.color);
+    b.innerHTML = `<span class="bubble"><span class="num">${i+1}</span><img src="${c.icon}" alt=""></span><span class="lbl">${c.name}</span><span class="go-hint">點我看課程 →</span>`;
+    // 滑鼠移過去（或鍵盤移到）＝預覽右側課程簡介；點下去＝前往子網頁對應主軸
+    b.title = `前往「${c.name}」特色課程`;
+    b.setAttribute("aria-label", `${c.name}：前往特色課程列表`);
+    b.addEventListener("mouseenter", ()=>{ select(i); });
+    b.addEventListener("focus", ()=>{ select(i); });
+    b.addEventListener("click", ()=>{ if(c.link && c.link !== "#") location.href = c.link; else { select(i); restart(); } });
+    nodesBox.appendChild(b);
+    const d = document.createElement("button");
+    d.setAttribute("aria-label", "第 "+(i+1)+" 類："+c.name);
+    d.addEventListener("click", ()=>{ select(i); restart(); });
+    dots.appendChild(d);
+    return b;
+  });
+
+  // 詳細卡
+  const $ = id=>document.getElementById(id);
+  const detail = $("detail"), dImg = $("dImg"), timer = $("timer");
+  let cur = -1, curAngle = START;
+
+  function resolveColor(v){ const t=document.createElement("i"); t.style.color=v; document.body.appendChild(t); const c=getComputedStyle(t).color; t.remove(); return c; }
+
+  function animateRunner(to){
+    const from = curAngle, t0 = performance.now(), dur = 700;
+    const step = now=>{
+      const k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,3);
+      curAngle = from + (to-from)*e;
+      const [x,y] = pt(curAngle);
+      runner.setAttribute("cx",x); runner.setAttribute("cy",y);
+      runnerHalo.setAttribute("cx",x); runnerHalo.setAttribute("cy",y);
+      const [sx,sy] = pt(START-8), large = (curAngle-(START-8))>180?1:0;
+      glow.setAttribute("d",`M${sx},${sy} A${R},${R} 0 ${large} 0 ${x},${y}`);
+      if(k<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function select(i){
+    if(i===cur) return;
+    cur = (i+N)%N;
+    const c = CATEGORIES[cur], col = resolveColor(c.color);
+    nodes.forEach((n,k)=>{ n.classList.toggle("on",k===cur); n.setAttribute("aria-selected",k===cur); });
+    [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));
+    spokes.forEach((s,k)=>{ s.classList.toggle("on",k===cur); s.style.stroke = k===cur?col:""; });
+    glow.style.stroke = col; runner.style.fill = col; runnerHalo.style.fill = col;
+    detail.style.setProperty("--c", c.color);
+    dImg.style.opacity = 0;
+    setTimeout(()=>{ dImg.src = c.scene; dImg.alt = c.name+" 水彩插畫"; dImg.style.opacity = 1; }, 180);
+    $("dEn").textContent = String(cur+1).padStart(2,"0")+" ・ "+c.en;
+    $("dTitle").textContent = c.name;
+    $("dDesc").textContent = c.desc;
+    $("dChips").innerHTML = c.tags.map(t=>`<span>${t}</span>`).join("");
+    const link = $("dLink");
+    link.textContent = `查看${c.name}課程 →`;
+    link.href = c.link || "#";
+    link.removeAttribute("target");
+    const body = detail.querySelector(".body"); body.classList.remove("fade-in"); void body.offsetWidth; body.classList.add("fade-in");
+    animateRunner(angles[cur]);
+  }
+
+  // 自動輪播
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tId = null, paused = false;
+  function restart(){
+    clearTimeout(tId);
+    timer.style.transition = "none"; timer.style.width = "0";
+    if(!AUTOPLAY_MS || reduce || paused) return;
+    void timer.offsetWidth;
+    timer.style.transition = `width ${AUTOPLAY_MS}ms linear`; timer.style.width = "100%";
+    tId = setTimeout(()=>{ select(cur+1); restart(); }, AUTOPLAY_MS);
+  }
+  const stage = $("stage");
+  stage.addEventListener("mouseenter",()=>{ paused=true; restart(); });
+  stage.addEventListener("mouseleave",()=>{ paused=false; restart(); });
+  stage.addEventListener("focusin",()=>{ paused=true; restart(); });
+  $("prev").addEventListener("click",()=>{ select(cur-1); restart(); });
+  $("next").addEventListener("click",()=>{ select(cur+1); restart(); });
+  stage.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowDown"){ select(cur+1); nodes[cur].focus(); e.preventDefault(); }
+    if(e.key==="ArrowLeft"||e.key==="ArrowUp"){ select(cur-1); nodes[cur].focus(); e.preventDefault(); }
+  });
+
+  select(0); restart();
+
+  // 搜尋：比對六大類別的名稱、說明與標籤
+  const msg = $("searchMsg");
+  function search(q){
+    q = (q||"").trim().toLowerCase();
+    if(!q){ msg.textContent = "請輸入關鍵字"; return; }
+    const syn = {"社會實踐":"社會共好","國際":"跨域","職涯":"永續","程式":"科技","自主":"自主探索"};
+    const qq = syn[q] ? syn[q].toLowerCase() : q;
+    const hit = CATEGORIES.findIndex(c=>[c.name,c.desc,c.en,...c.tags].join(" ").toLowerCase().includes(qq) || (qq.length>=2 && c.name.includes(qq.slice(0,2))));
+    if(hit>=0){
+      msg.textContent = "";
+      select(hit); restart();
+      document.getElementById("explorer").scrollIntoView({behavior: reduce?"auto":"smooth"});
+    } else {
+      msg.textContent = `找不到「${q}」相關的特色課程，試試其他關鍵字，或查看學習制度與教務 QA。`;
+    }
+  }
+  $("searchForm").addEventListener("submit",e=>{ e.preventDefault(); search($("q").value); });
+  document.querySelectorAll(".hot button").forEach(b=>b.addEventListener("click",()=>{ $("q").value=b.dataset.q; search(b.dataset.q); }));
+
+  // 捲動進場
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("show"); io.unobserve(en.target); } }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
